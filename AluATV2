@@ -1,0 +1,17 @@
+numero_secreto = 17
+acertou = False
+
+for tentativa in range(1, 6):
+    palpite = int(input(f"Tentativa {tentativa} de 5: "))
+
+    if palpite == numero_secreto:
+        print("Parabéns")
+        acertou = True
+        break
+    elif palpite > numero_secreto:
+        print("Seu palpite foi maior que o número secreto.")
+    else:
+        print("Seu palpite foi menor que o número secreto.")
+
+if not acertou:
+    print(f"Você perdeu! O número secreto era {numero_secreto}.")
