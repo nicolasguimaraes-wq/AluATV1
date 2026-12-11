@@ -1,0 +1,53 @@
+LIMITE_INGRESSOS = 100
+LIMITE_CONVIDADOS = 20
+
+
+def verificar_evento(alunos: int, monitores: int, convidados: int) -> str:
+    if any(valor < 0 for valor in (alunos, monitores, convidados)):
+        return "Erro: informe quantidades iguais ou maiores que zero."
+
+    total_pessoas = alunos + monitores + convidados
+    excedeu_ingressos = total_pessoas > LIMITE_INGRESSOS
+    excedeu_convidados = convidados > LIMITE_CONVIDADOS
+
+    if excedeu_ingressos and excedeu_convidados:
+        return (
+            f"Atenção: o total de pessoas ({total_pessoas}) ultrapassa o limite de "
+            f"{LIMITE_INGRESSOS} ingressos e o número de convidados ({convidados}) "
+            f"passa do máximo de {LIMITE_CONVIDADOS}."
+        )
+
+    if excedeu_ingressos:
+        return (
+            f"Atenção: o total de pessoas ({total_pessoas}) ultrapassa os "
+            f"{LIMITE_INGRESSOS} ingressos disponíveis."
+        )
+
+    if excedeu_convidados:
+        return (
+            f"Atenção: o número de convidados ({convidados}) ultrapassa o limite de "
+            f"{LIMITE_CONVIDADOS} permitido pela direção, mesmo com {total_pessoas} "
+            f"de {LIMITE_INGRESSOS} ingressos usados."
+        )
+
+    ingressos_restantes = LIMITE_INGRESSOS - total_pessoas
+    return (
+        f"Tudo certo! Evento aprovado com {total_pessoas} pessoa(s) no total "
+        f"({convidados} convidado(s)) e {ingressos_restantes} ingresso(s) restante(s)."
+    )
+
+
+def ler_inteiro(mensagem: str) -> int:
+    while True:
+        try:
+            return int(input(mensagem))
+        except ValueError:
+            print("Entrada inválida. Digite um número inteiro.")
+
+
+if __name__ == "__main__":
+    alunos = ler_inteiro("Quantidade de alunos: ")
+    monitores = ler_inteiro("Quantidade de monitores: ")
+    convidados = ler_inteiro("Quantidade de convidados: ")
+
+    print(verificar_evento(alunos, monitores, convidados))
